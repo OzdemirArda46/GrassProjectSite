@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GrassFX - File & Release Hub</title>
+    <link rel="icon" type="image/png" href="./Icon.png" id="faviconLink">
+    <!-- Markdown parser and syntax highlighter -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <style>
+        :root {
+            --bg-main: #0d1117;
+            --bg-card: #161b22;
+            --bg-hover: #1f242c;
+            --border-color: #30363d;
+            --text-primary: #e6edf3;
+            --text-secondary: #8b949e;
+            --accent-green: #2ea043;
+            --accent-green-hover: #3fb950;
+            --accent-blue: #58a6ff;
+            --accent-purple: #bc8cff;
+            --accent-orange: #d29922;
+            --accent-red: #f85149;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 24px;
+            gap: 16px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #2ea043, #196c2e);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 20px;
+            color: white;
+            box-shadow: 0 4px 12px rgba(46, 160, 67, 0.3);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            flex-shrink: 0;
+        }
+
+        .brand-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .brand-info h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .brand-info p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .header-right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 10px;
+        }
+
+        .lang-switcher {
+            display: inline-flex;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 3px;
+            gap: 3px;
+        }
+
+        .lang-btn {
+            padding: 5px 12px;
+            border-radius: 6px;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .lang-btn:hover {
+            color: var(--text-primary);
+        }
+
+        .lang-btn.active {
+            background-color: var(--accent-green);
+            color: #ffffff;
+        }
+
+        .quick-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-card);
+            color: var(--text-primary);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: all 0.2s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--bg-hover);
+            border-color: #8b949e;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-green);
+            border-color: rgba(240, 246, 252, 0.1);
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-green-hover);
+            border-color: rgba(240, 246, 252, 0.1);
+        }
+
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 0.8rem;
+        }
+
+        /* Social Links Section */
+        .social-section {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 16px 18px;
+            margin-bottom: 20px;
+        }
+
+        .social-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            gap: 8px;
+        }
+
+        .social-header h2 {
+            font-size: 1.02rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .social-header span {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 12px;
+        }
+
+        .social-card {
+            background-color: #0d1117;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.2s ease;
+        }
+
+        .social-card:hover {
+            background-color: var(--bg-hover);
+            border-color: var(--accent-blue);
+            transform: translateY(-1px);
+        }
+
+        .social-meta {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .social-platform {
+            font-weight: 600;
+            font-size: 0.92rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .social-handle {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .social-arrow {
+            color: var(--accent-blue);
+            font-size: 0.85rem;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        /* Install Commands Section */
+        .install-section {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 18px;
+            margin-bottom: 24px;
+        }
+
+        .install-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            gap: 10px;
+        }
+
+        .install-header h2 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .install-header span {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+        }
+
+        .distro-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 14px;
+        }
+
+        .distro-card {
+            background-color: #0d1117;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .distro-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .distro-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--accent-blue);
+        }
+
+        .distro-code {
+            background-color: #161b22;
+            border: 1px solid #262c36;
+            border-radius: 6px;
+            padding: 10px 12px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.82rem;
+            color: #e6edf3;
+            white-space: pre-wrap;
+            word-break: break-word;
+            line-height: 1.5;
+        }
+
+        .distro-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            transition: all 0.2s;
+        }
+
+        .tab:hover {
+            color: var(--text-primary);
+        }
+
+        .tab.active {
+            background-color: rgba(46, 160, 67, 0.15);
+            border-color: var(--accent-green);
+            color: var(--accent-green-hover);
+            font-weight: 600;
+        }
+
+        .search-box {
+            position: relative;
+            min-width: 260px;
+            flex-grow: 1;
+            max-width: 350px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 8px 12px 8px 36px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-card);
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent-blue);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 11px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .file-list {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .file-list-header {
+            display: grid;
+            grid-template-columns: 2.5fr 2fr 1fr 120px;
+            padding: 12px 16px;
+            background-color: #1c2128;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .file-row {
+            display: grid;
+            grid-template-columns: 2.5fr 2fr 1fr 120px;
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-color);
+            align-items: center;
+            transition: background-color 0.15s;
+            font-size: 0.92rem;
+        }
+
+        .file-row:last-child {
+            border-bottom: none;
+        }
+
+        .file-row:hover {
+            background-color: var(--bg-hover);
+        }
+
+        .file-name-cell {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            word-break: break-all;
+        }
+
+        .file-link {
+            color: var(--text-primary);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .file-link:hover {
+            color: var(--accent-blue);
+            text-decoration: underline;
+        }
+
+        .file-desc {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            padding-right: 10px;
+        }
+
+        .file-date {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        .file-action {
+            text-align: right;
+        }
+
+        .badge {
+            font-size: 0.75rem;
+            padding: 3px 9px;
+            border-radius: 12px;
+            font-weight: 500;
+            display: inline-block;
+        }
+
+        .badge-view {
+            background-color: rgba(88, 166, 255, 0.15);
+            color: var(--accent-blue);
+            border: 1px solid rgba(88, 166, 255, 0.3);
+            cursor: pointer;
+        }
+
+        .badge-view:hover {
+            background-color: rgba(88, 166, 255, 0.25);
+        }
+
+        .badge-download {
+            background-color: rgba(46, 160, 67, 0.15);
+            color: var(--accent-green-hover);
+            border: 1px solid rgba(46, 160, 67, 0.3);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .badge-download:hover {
+            background-color: rgba(46, 160, 67, 0.25);
+        }
+
+        /* Viewer Section */
+        .viewer-section {
+            margin-top: 28px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            overflow: hidden;
+            display: none;
+        }
+
+        .viewer-section.active {
+            display: block;
+            animation: fadeIn 0.25s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .viewer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 20px;
+            background-color: #1c2128;
+            border-bottom: 1px solid var(--border-color);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .viewer-title {
+            font-weight: 600;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .viewer-body {
+            padding: 24px;
+            overflow-x: auto;
+        }
+
+        /* Markdown Styles */
+        .markdown-body h1, .markdown-body h2, .markdown-body h3 {
+            margin-top: 20px;
+            margin-bottom: 12px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .markdown-body h1:first-child, .markdown-body h2:first-child {
+            margin-top: 0;
+        }
+
+        .markdown-body p {
+            margin-bottom: 14px;
+        }
+
+        .markdown-body ul, .markdown-body ol {
+            margin-bottom: 14px;
+            padding-left: 24px;
+        }
+
+        .markdown-body code {
+            background-color: rgba(110, 118, 129, 0.25);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.88em;
+        }
+
+        .markdown-body pre {
+            background-color: #0d1117;
+            padding: 14px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            overflow-x: auto;
+            margin-bottom: 16px;
+        }
+
+        .markdown-body pre code {
+            background: none;
+            padding: 0;
+        }
+
+        .markdown-body blockquote {
+            border-left: 4px solid var(--accent-green);
+            padding-left: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 14px;
+        }
+
+        .markdown-body table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 16px;
+        }
+
+        .markdown-body th, .markdown-body td {
+            border: 1px solid var(--border-color);
+            padding: 8px 12px;
+            text-align: left;
+        }
+
+        .markdown-body th {
+            background-color: #1c2128;
+        }
+
+        .plain-text-view {
+            white-space: pre-wrap;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.9rem;
+            background-color: #0d1117;
+            padding: 16px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+
+        .image-view {
+            text-align: center;
+        }
+
+        .image-view img {
+            max-width: 100%;
+            max-height: 600px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+
+        .loader {
+            text-align: center;
+            padding: 30px;
+            color: var(--text-secondary);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background-color: #1c2128;
+            color: var(--text-primary);
+            border: 1px solid var(--accent-green);
+            padding: 12px 18px;
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+            font-size: 0.9rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .header-right {
+                align-items: flex-start;
+                width: 100%;
+            }
+            .quick-actions {
+                justify-content: flex-start;
+            }
+            .file-list-header {
+                display: none;
+            }
+            .file-row {
+                grid-template-columns: 1fr;
+                gap: 6px;
+            }
+            .file-action {
+                text-align: left;
+                margin-top: 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="brand">
+            <div class="brand-logo" id="brandLogoBox">
+                <img src="./Logo.png" alt="GrassFX Logo" id="siteLogoImg" onerror="handleLogoFallback(this)">
+            </div>
+            <div class="brand-info">
+                <h1 data-i18n="siteTitle">GrassFX Repository</h1>
+                <p data-i18n="siteSubtitle">OzdemirArda46 &bull; Official Releases, Source Archives & Documentation</p>
+            </div>
+        </div>
+
+        <div class="header-right">
+            <div class="lang-switcher" role="group" aria-label="Language Selector">
+                <button class="lang-btn active" id="btn-lang-en" onclick="setLanguage('en')">🇬🇧 English</button>
+                <button class="lang-btn" id="btn-lang-tr" onclick="setLanguage('tr')">🇹🇷 Türkçe</button>
+            </div>
+
+            <div class="quick-actions">
+                <a class="btn" href="https://www.youtube.com/@Grass_Project" target="_blank" rel="noopener noreferrer">▶️ YouTube</a>
+                <a class="btn" href="https://www.instagram.com/grassprojectofficial/" target="_blank" rel="noopener noreferrer">📸 Instagram</a>
+                <a class="btn" href="https://www.reddit.com/user/AmbassadorFuture8069/" target="_blank" rel="noopener noreferrer">👽 Reddit</a>
+                <button class="btn" onclick="openFile('README.md')">📖 README.md</button>
+                <button class="btn" onclick="openFile('GrassFX_API_Guide_EN.md')" data-i18n="apiGuideEn">🇬🇧 API Guide (EN)</button>
+                <button class="btn" onclick="openFile('GrassFX_API_Guide_TR.md')" data-i18n="apiGuideTr">🇹🇷 API Rehberi (TR)</button>
+                <button class="btn btn-primary" onclick="downloadFile('grassfx_1.0.0_amd64.deb')" data-i18n="latestDeb">⬇️ Latest (.deb)</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Official Social & Community Channels -->
+    <section class="social-section" aria-label="Official Channels">
+        <div class="social-header">
+            <h2 data-i18n="socialTitle">🌐 Official Social & Community Channels</h2>
+            <span data-i18n="socialSubtitle">Latest announcements, videos, and community updates</span>
+        </div>
+        <div class="social-grid">
+            <a class="social-card" href="https://www.youtube.com/@Grass_Project" target="_blank" rel="noopener noreferrer">
+                <div class="social-meta">
+                    <span class="social-platform">▶️ YouTube</span>
+                    <span class="social-handle">youtube.com/@Grass_Project</span>
+                </div>
+                <span class="social-arrow" data-i18n="openLink">Open ↗</span>
+            </a>
+
+            <a class="social-card" href="https://www.instagram.com/grassprojectofficial/" target="_blank" rel="noopener noreferrer">
+                <div class="social-meta">
+                    <span class="social-platform">📸 Instagram</span>
+                    <span class="social-handle">instagram.com/grassprojectofficial</span>
+                </div>
+                <span class="social-arrow" data-i18n="openLink">Open ↗</span>
+            </a>
+
+            <a class="social-card" href="https://www.reddit.com/user/AmbassadorFuture8069/" target="_blank" rel="noopener noreferrer">
+                <div class="social-meta">
+                    <span class="social-platform">👽 Reddit</span>
+                    <span class="social-handle">reddit.com/user/AmbassadorFuture8069</span>
+                </div>
+                <span class="social-arrow" data-i18n="openLink">Open ↗</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Distribution Install Commands -->
+    <section class="install-section" aria-label="Installation Commands">
+        <div class="install-header">
+            <h2 data-i18n="installTitle">💻 Distribution Installation Commands</h2>
+            <span data-i18n="installSubtitle">Run these commands in your terminal inside the folder where you downloaded the package</span>
+        </div>
+
+        <div class="distro-grid">
+            <!-- Debian / Ubuntu / Mint -->
+            <div class="distro-card">
+                <div>
+                    <div class="distro-top">
+                        <span class="distro-title">🐧 Debian / Ubuntu / Mint</span>
+                        <span class="badge badge-download" onclick="downloadFile('grassfx_1.0.0_amd64.deb')" data-i18n="dlDeb">⬇️ Download .deb</span>
+                    </div>
+                    <pre class="distro-code" id="cmd-debian">sudo su
+apt install -y ./grassfx_1.0.0_amd64.deb</pre>
+                </div>
+                <div class="distro-actions">
+                    <small style="color: var(--text-secondary);"><span data-i18n="pkgLabel">Package</span>: grassfx_1.0.0_amd64.deb</small>
+                    <button class="btn btn-sm" onclick="copyCommand('cmd-debian', 'debian')" data-i18n="copyBtn">📋 Copy</button>
+                </div>
+            </div>
+
+            <!-- Fedora -->
+            <div class="distro-card">
+                <div>
+                    <div class="distro-top">
+                        <span class="distro-title">🎩 Fedora</span>
+                        <span class="badge badge-download" onclick="downloadFile('grassfx_1.0.0_fedora_amd64.rpm')" data-i18n="dlRpm">⬇️ Download .rpm</span>
+                    </div>
+                    <pre class="distro-code" id="cmd-fedora">sudo dnf install -y ./grassfx_1.0.0_fedora_amd64.rpm</pre>
+                </div>
+                <div class="distro-actions">
+                    <small style="color: var(--text-secondary);"><span data-i18n="pkgLabel">Package</span>: grassfx_1.0.0_fedora_amd64.rpm</small>
+                    <button class="btn btn-sm" onclick="copyCommand('cmd-fedora', 'fedora')" data-i18n="copyBtn">📋 Copy</button>
+                </div>
+            </div>
+
+            <!-- OpenSUSE Tumbleweed -->
+            <div class="distro-card">
+                <div>
+                    <div class="distro-top">
+                        <span class="distro-title">🦎 OpenSUSE Tumbleweed</span>
+                        <span class="badge badge-download" onclick="downloadFile('grassfx_1.0.0_opensusetumbleweed_amd64.rpm')" data-i18n="dlRpm">⬇️ Download .rpm</span>
+                    </div>
+                    <pre class="distro-code" id="cmd-opensuse">sudo zypper install -y --allow-unsigned-rpm ./grassfx_1.0.0_opensusetumbleweed_amd64.rpm</pre>
+                </div>
+                <div class="distro-actions">
+                    <small style="color: var(--text-secondary);"><span data-i18n="pkgLabel">Package</span>: grassfx_1.0.0_opensusetumbleweed_amd64.rpm</small>
+                    <button class="btn btn-sm" onclick="copyCommand('cmd-opensuse', 'opensuse')" data-i18n="copyBtn">📋 Copy</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="controls">
+        <div class="tabs" id="categoryTabs">
+            <div class="tab active" data-filter="all" data-i18n="tabAll">All (19)</div>
+            <div class="tab" data-filter="package" data-i18n="tabPackages">Install Packages (.deb / .rpm)</div>
+            <div class="tab" data-filter="source" data-i18n="tabSource">Source Code (.zip / .tar.xz)</div>
+            <div class="tab" data-filter="doc" data-i18n="tabDocs">Documentation (.md / .txt)</div>
+            <div class="tab" data-filter="image" data-i18n="tabImages">Sample Images</div>
+        </div>
+        <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="Search file name or description..." data-i18n-placeholder="searchPlaceholder">
+        </div>
+    </div>
+
+    <div class="file-list">
+        <div class="file-list-header">
+            <div data-i18n="colName">File Name</div>
+            <div data-i18n="colDesc">Description</div>
+            <div data-i18n="colDate">Updated</div>
+            <div style="text-align: right;" data-i18n="colAction">Action</div>
+        </div>
+        <div id="fileListBody"></div>
+    </div>
+
+    <!-- File Viewer Panel -->
+    <div class="viewer-section" id="viewerSection">
+        <div class="viewer-header">
+            <div class="viewer-title" id="viewerTitle" data-i18n="viewerTitle">File Preview</div>
+            <div style="display: flex; gap: 8px;">
+                <button class="btn" id="viewerDownloadBtn" data-i18n="viewerDownload">⬇️ Download</button>
+                <button class="btn" onclick="closeViewer()" data-i18n="viewerClose">✖ Close</button>
+            </div>
+        </div>
+        <div class="viewer-body" id="viewerBody"></div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+    // GitHub User and Repo Settings (Used as fallback when local file is not found)
+    const GITHUB_USER = "OzdemirArda46";
+    const REPO_NAME = "GrassFX";
+    const BRANCH = "main";
+
+    // Default language: English ("en")
+    let currentLang = "en";
+    let activeViewerFile = null;
+
+    const i18n = {
+        en: {
+            pageTitle: "GrassFX - File & Release Hub",
+            siteTitle: "GrassFX Repository",
+            siteSubtitle: "OzdemirArda46 • Official Releases, Source Archives & Documentation",
+            apiGuideEn: "🇬🇧 API Guide (EN)",
+            apiGuideTr: "🇹🇷 API Rehberi (TR)",
+            latestDeb: "⬇️ Latest (.deb)",
+            socialTitle: "🌐 Official Social & Community Channels",
+            socialSubtitle: "Latest announcements, videos, and community updates",
+            openLink: "Open ↗",
+            installTitle: "💻 Distribution Installation Commands",
+            installSubtitle: "Run these commands in your terminal inside the folder where you downloaded the package",
+            dlDeb: "⬇️ Download .deb",
+            dlRpm: "⬇️ Download .rpm",
+            pkgLabel: "Package",
+            copyBtn: "📋 Copy",
+            tabAll: "All (19)",
+            tabPackages: "Install Packages (.deb / .rpm)",
+            tabSource: "Source Code (.zip / .tar.xz)",
+            tabDocs: "Documentation (.md / .txt)",
+            tabImages: "Sample Images",
+            searchPlaceholder: "Search file name or description...",
+            colName: "File Name",
+            colDesc: "Description",
+            colDate: "Updated",
+            colAction: "Action",
+            viewerTitle: "File Preview",
+            viewerDownload: "⬇️ Download",
+            viewerClose: "✖ Close",
+            viewBadge: "👁️ View",
+            downloadBadge: "⬇️ Download",
+            noResults: "No matching files found for your search.",
+            loadingFile: "Loading file...",
+            readErrorTitle: "Could not load file:",
+            readErrorHint: "Make sure the file is in the same folder as this HTML page or publicly accessible in the GitHub repository.",
+            downloadingToast: (name) => `Downloading "${name}"...`,
+            copiedToast: (label) => `${label} copied to clipboard!`,
+            copyFailToast: "Copy failed. You can select the command manually.",
+            cmdLabels: {
+                debian: "Debian install command",
+                fedora: "Fedora install command",
+                opensuse: "OpenSUSE install command"
+            }
+        },
+        tr: {
+            pageTitle: "GrassFX - Dosya ve Sürüm Merkezi",
+            siteTitle: "GrassFX Deposu",
+            siteSubtitle: "OzdemirArda46 • Resmi Sürümler, Kaynak Kodlar ve Dokümantasyon",
+            apiGuideEn: "🇬🇧 API Guide (EN)",
+            apiGuideTr: "🇹🇷 API Rehberi (TR)",
+            latestDeb: "⬇️ Son Sürüm (.deb)",
+            socialTitle: "🌐 Resmi Sosyal ve Topluluk Kanalları",
+            socialSubtitle: "Güncel duyurular, videolar ve topluluk paylaşımları",
+            openLink: "Aç ↗",
+            installTitle: "💻 Dağıtım Bazlı Kurulum Komutları",
+            installSubtitle: "Paketleri indirdikten sonra bulunduğunuz dizinde terminal üzerinden kurabilirsiniz",
+            dlDeb: "⬇️ .deb İndir",
+            dlRpm: "⬇️ .rpm İndir",
+            pkgLabel: "Paket",
+            copyBtn: "📋 Kopyala",
+            tabAll: "Tümü (19)",
+            tabPackages: "Kurulum Paketleri (.deb / .rpm)",
+            tabSource: "Kaynak Kodlar (.zip / .tar.xz)",
+            tabDocs: "Dokümantasyon (.md / .txt)",
+            tabImages: "Örnek Görseller",
+            searchPlaceholder: "Dosya adı veya açıklama ara...",
+            colName: "Dosya Adı",
+            colDesc: "Açıklama",
+            colDate: "Güncelleme",
+            colAction: "İşlem",
+            viewerTitle: "Dosya Önizleme",
+            viewerDownload: "⬇️ İndir",
+            viewerClose: "✖ Kapat",
+            viewBadge: "👁️ Görüntüle",
+            downloadBadge: "⬇️ İndir",
+            noResults: "Aramanızla eşleşen dosya bulunamadı.",
+            loadingFile: "Dosya yükleniyor...",
+            readErrorTitle: "Dosya okunamadı:",
+            readErrorHint: "Dosyanın bu HTML sayfasıyla aynı klasörde olduğundan veya GitHub deposunda herkese açık erişime sahip olduğundan emin olun.",
+            downloadingToast: (name) => `"${name}" indiriliyor...`,
+            copiedToast: (label) => `${label} panoya kopyalandı!`,
+            copyFailToast: "Kopyalama başarısız oldu, komutu manuel seçebilirsiniz.",
+            cmdLabels: {
+                debian: "Debian kurulum komutu",
+                fedora: "Fedora kurulum komutu",
+                opensuse: "OpenSUSE kurulum komutu"
+            }
+        }
+    };
+
+    // Repository files list with EN and TR descriptions/dates
+    const filesData = [
+        { name: "README.md", desc: { en: "Change sample image format to JPG", tr: "Change sample image format to JPG" }, date: { en: "last month", tr: "geçen ay" }, type: "view", category: "doc", icon: "📘" },
+        { name: "GrassFX_API_Guide_TR.md", desc: { en: "Turkish API Usage Guide", tr: "Türkçe API Kullanım Rehberi" }, date: { en: "yesterday", tr: "dün" }, type: "view", category: "doc", icon: "🇹🇷" },
+        { name: "GrassFX_API_Guide_EN.md", desc: { en: "English API Usage Guide", tr: "İngilizce API Kullanım Rehberi" }, date: { en: "yesterday", tr: "dün" }, type: "view", category: "doc", icon: "🇬🇧" },
+        { name: "How-To-Use.txt", desc: { en: "Usage instructions text file", tr: "Kullanım talimatları metin dosyası" }, date: { en: "2 months ago", tr: "2 ay önce" }, type: "view", category: "doc", icon: "📄" },
+        { name: "Information.txt", desc: { en: "General information about the project", tr: "Proje hakkında genel bilgiler" }, date: { en: "2 months ago", tr: "2 ay önce" }, type: "view", category: "doc", icon: "📄" },
+        { name: "CNAME", desc: { en: "Custom domain configuration", tr: "Özel alan adı yapılandırması" }, date: { en: "2 months ago", tr: "2 ay önce" }, type: "view", category: "doc", icon: "🌐" },
+
+        { name: "grassfx_1.0.0_amd64.deb", desc: { en: "Compiled package for Debian / Ubuntu / Mint (v1.0.0)", tr: "Debian / Ubuntu / Mint için derlenmiş paket (v1.0.0)" }, date: { en: "2 days ago", tr: "2 gün önce" }, type: "download", category: "package", icon: "📦" },
+        { name: "grassfx_1.0.0_fedora_amd64.rpm", desc: { en: "Compiled RPM package for Fedora Linux (v1.0.0)", tr: "Fedora Linux için derlenmiş RPM paketi (v1.0.0)" }, date: { en: "2 days ago", tr: "2 gün önce" }, type: "download", category: "package", icon: "📦" },
+        { name: "grassfx_1.0.0_opensusetumbleweed_amd64.rpm", desc: { en: "Compiled RPM package for openSUSE Tumbleweed (v1.0.0)", tr: "openSUSE Tumbleweed için derlenmiş RPM paketi (v1.0.0)" }, date: { en: "2 days ago", tr: "2 gün önce" }, type: "download", category: "package", icon: "📦" },
+        { name: "GrassFX_Debian_Files-0.01.tar.xz", desc: { en: "Debian packaging files archive (v0.01)", tr: "Debian paketleme dosyaları arşivi (v0.01)" }, date: { en: "2 months ago", tr: "2 ay önce" }, type: "download", category: "package", icon: "🗜️" },
+
+        { name: "GrassFX_Source_Code-1.0.zip", desc: { en: "Latest stable source code archive (v1.0)", tr: "En güncel kararlı kaynak kod arşivi (v1.0)" }, date: { en: "2 days ago", tr: "2 gün önce" }, type: "download", category: "source", icon: "🗜️" },
+        { name: "GrassFX_Source_Code-0.2.tar.xz", desc: { en: "Source code archive (v0.2)", tr: "Kaynak kod arşivi (v0.2)" }, date: { en: "last month", tr: "geçen ay" }, type: "download", category: "source", icon: "🗜️" },
+        { name: "GrassFX_Source_Code-0.1.tar.xz", desc: { en: "Source code archive (v0.1)", tr: "Kaynak kod arşivi (v0.1)" }, date: { en: "last month", tr: "geçen ay" }, type: "download", category: "source", icon: "🗜️" },
+        { name: "GrassFX_Source_Code-0.03.tar.xz", desc: { en: "Source code archive (v0.03)", tr: "Kaynak kod arşivi (v0.03)" }, date: { en: "2 months ago", tr: "2 ay önce" }, type: "download", category: "source", icon: "🗜️" },
+        { name: "GrassFX_Source_Code-0.02.tar.xz", desc: { en: "Source code archive (v0.02)", tr: "Kaynak kod arşivi (v0.02)" }, date: { en: "2 months ago", tr: "2 ay önce" }, type: "download", category: "source", icon: "🗜️" },
+        { name: "GrassFX_Source_Code-0.01.tar.xz", desc: { en: "Initial release source code archive (v0.01)", tr: "İlk sürüm kaynak kod arşivi (v0.01)" }, date: { en: "2 months ago", tr: "2 ay önce" }, type: "download", category: "source", icon: "🗜️" },
+
+        { name: "Image_Sample0.2.jpg", desc: { en: "Version 0.2 sample screenshot", tr: "Sürüm 0.2 örnek ekran görüntüsü" }, date: { en: "last month", tr: "geçen ay" }, type: "view", category: "image", icon: "🖼️" },
+        { name: "Image_Sample0.1.png", desc: { en: "Version 0.1 sample screenshot", tr: "Sürüm 0.1 örnek ekran görüntüsü" }, date: { en: "last month", tr: "geçen ay" }, type: "view", category: "image", icon: "🖼️" },
+        { name: "Image_Sample0.03.png", desc: { en: "Version 0.03 sample screenshot", tr: "Sürüm 0.03 örnek ekran görüntüsü" }, date: { en: "last month", tr: "geçen ay" }, type: "view", category: "image", icon: "🖼️" }
+    ];
+
+    let currentFilter = "all";
+    let searchQuery = "";
+
+    function t(key) {
+        return i18n[currentLang][key];
+    }
+
+    function applyTranslations() {
+        document.documentElement.lang = currentLang;
+        document.title = t("pageTitle");
+
+        document.getElementById("btn-lang-en").classList.toggle("active", currentLang === "en");
+        document.getElementById("btn-lang-tr").classList.toggle("active", currentLang === "tr");
+
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+            const key = el.getAttribute("data-i18n");
+            if (i18n[currentLang][key] !== undefined) {
+                el.textContent = i18n[currentLang][key];
+            }
+        });
+
+        document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+            const key = el.getAttribute("data-i18n-placeholder");
+            if (i18n[currentLang][key] !== undefined) {
+                el.placeholder = i18n[currentLang][key];
+            }
+        });
+    }
+
+    function setLanguage(lang) {
+        if (!i18n[lang]) return;
+        currentLang = lang;
+        applyTranslations();
+        renderFiles();
+    }
+
+    // Returns local relative path first, then GitHub Raw URL fallback
+    function getRawFallbackUrl(fileName) {
+        return `https://raw.githubusercontent.com/${GITHUB_USER}/${REPO_NAME}/${BRANCH}/${encodeURIComponent(fileName)}`;
+    }
+
+    // Logo fallback: ./Logo.png -> GitHub Raw Logo.png -> "G" badge
+    function handleLogoFallback(imgEl) {
+        if (!imgEl.dataset.fallbackTried) {
+            imgEl.dataset.fallbackTried = "1";
+            imgEl.src = getRawFallbackUrl("Logo.png");
+        } else {
+            imgEl.remove();
+            document.getElementById("brandLogoBox").textContent = "G";
+        }
+    }
+
+    // Favicon fallback: ./Icon.png -> GitHub Raw Icon.png
+    function setupFaviconFallback() {
+        const faviconLink = document.getElementById("faviconLink");
+        if (!faviconLink) return;
+        const probe = new Image();
+        probe.onload = () => {
+            faviconLink.href = "./Icon.png";
+        };
+        probe.onerror = () => {
+            faviconLink.href = getRawFallbackUrl("Icon.png");
+        };
+        probe.src = "./Icon.png";
+    }
+
+    function showToast(message) {
+        const toast = document.getElementById("toast");
+        toast.textContent = message;
+        toast.classList.add("show");
+        setTimeout(() => {
+            toast.classList.remove("show");
+        }, 3000);
+    }
+
+    async function copyCommand(elementId, cmdKey) {
+        const el = document.getElementById(elementId);
+        if (!el) return;
+        const text = el.innerText.trim();
+        const label = i18n[currentLang].cmdLabels[cmdKey] || cmdKey;
+
+        try {
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(text);
+            } else {
+                const textarea = document.createElement("textarea");
+                textarea.value = text;
+                textarea.style.position = "fixed";
+                textarea.style.left = "-9999px";
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand("copy");
+                document.body.removeChild(textarea);
+            }
+            showToast(i18n[currentLang].copiedToast(label));
+        } catch (err) {
+            showToast(t("copyFailToast"));
+        }
+    }
+
+    function renderFiles() {
+        const listBody = document.getElementById("fileListBody");
+        listBody.innerHTML = "";
+
+        const filtered = filesData.filter(file => {
+            const descText = file.desc[currentLang] || file.desc.en;
+            const matchesCategory = currentFilter === "all" || file.category === currentFilter;
+            const matchesSearch = file.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                  descText.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                  file.desc.en.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                                  file.desc.tr.toLowerCase().includes(searchQuery.toLowerCase());
+            return matchesCategory && matchesSearch;
+        });
+
+        if (filtered.length === 0) {
+            listBody.innerHTML = `<div class="loader">${t("noResults")}</div>`;
+            return;
+        }
+
+        filtered.forEach(file => {
+            const row = document.createElement("div");
+            row.className = "file-row";
+
+            const isViewable = file.type === "view";
+            const actionHandler = isViewable
+                ? `openFile('${file.name}')`
+                : `downloadFile('${file.name}')`;
+
+            const badgeHtml = isViewable
+                ? `<span class="badge badge-view" onclick="openFile('${file.name}')">${t("viewBadge")}</span>`
+                : `<span class="badge badge-download" onclick="downloadFile('${file.name}')">${t("downloadBadge")}</span>`;
+
+            const descText = file.desc[currentLang] || file.desc.en;
+            const dateText = file.date[currentLang] || file.date.en;
+
+            row.innerHTML = `
+                <div class="file-name-cell">
+                    <span>${file.icon}</span>
+                    <a class="file-link" onclick="${actionHandler}">${file.name}</a>
+                </div>
+                <div class="file-desc">${descText}</div>
+                <div class="file-date">${dateText}</div>
+                <div class="file-action">${badgeHtml}</div>
+            `;
+            listBody.appendChild(row);
+        });
+    }
+
+    async function downloadFile(fileName) {
+        showToast(i18n[currentLang].downloadingToast(fileName));
+        const localUrl = `./${encodeURIComponent(fileName)}`;
+        const fallbackUrl = getRawFallbackUrl(fileName);
+
+        try {
+            const check = await fetch(localUrl, { method: "HEAD" });
+            const targetUrl = check.ok ? localUrl : fallbackUrl;
+
+            const a = document.createElement("a");
+            a.href = targetUrl;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        } catch (err) {
+            const a = document.createElement("a");
+            a.href = localUrl;
+            a.download = fileName;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+        }
+    }
+
+    async function openFile(fileName) {
+        activeViewerFile = fileName;
+        const viewerSection = document.getElementById("viewerSection");
+        const viewerTitle = document.getElementById("viewerTitle");
+        const viewerBody = document.getElementById("viewerBody");
+        const viewerDownloadBtn = document.getElementById("viewerDownloadBtn");
+
+        viewerSection.classList.add("active");
+        viewerTitle.innerHTML = `📄 ${fileName}`;
+        viewerBody.innerHTML = `<div class="loader">${t("loadingFile")}</div>`;
+        viewerDownloadBtn.onclick = () => downloadFile(fileName);
+
+        viewerSection.scrollIntoView({ behavior: "smooth", block: "start" });
+
+        const ext = fileName.split(".").pop().toLowerCase();
+        const localUrl = `./${encodeURIComponent(fileName)}`;
+        const fallbackUrl = getRawFallbackUrl(fileName);
+
+        if (["png", "jpg", "jpeg", "gif", "webp"].includes(ext)) {
+            viewerBody.innerHTML = `
+                <div class="image-view">
+                    <img src="${localUrl}" alt="${fileName}" onerror="this.onerror=null; this.src='${fallbackUrl}';">
+                </div>
+            `;
+            return;
+        }
+
+        try {
+            let response = await fetch(localUrl);
+            if (!response.ok) {
+                response = await fetch(fallbackUrl);
+            }
+            if (!response.ok) {
+                throw new Error("File not found locally or remotely.");
+            }
+
+            const text = await response.text();
+
+            if (ext === "md") {
+                marked.setOptions({
+                    breaks: true,
+                    gfm: true,
+                    highlight: function(code, lang) {
+                        if (lang && hljs.getLanguage(lang)) {
+                            return hljs.highlight(code, { language: lang }).value;
+                        }
+                        return hljs.highlightAuto(code).value;
+                    }
+                });
+                viewerBody.innerHTML = `<div class="markdown-body">${marked.parse(text)}</div>`;
+                viewerBody.querySelectorAll("pre code").forEach((block) => {
+                    hljs.highlightElement(block);
+                });
+            } else {
+                const escapedText = text
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;");
+                viewerBody.innerHTML = `<div class="plain-text-view">${escapedText}</div>`;
+            }
+        } catch (error) {
+            viewerBody.innerHTML = `
+                <div class="loader" style="color: #f85149;">
+                    <strong>${t("readErrorTitle")}</strong> ${fileName}<br>
+                    <small style="color: var(--text-secondary);">${t("readErrorHint")}</small>
+                </div>
+            `;
+        }
+    }
+
+    function closeViewer() {
+        activeViewerFile = null;
+        document.getElementById("viewerSection").classList.remove("active");
+    }
+
+    document.querySelectorAll(".tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+            document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+            tab.classList.add("active");
+            currentFilter = tab.getAttribute("data-filter");
+            renderFiles();
+        });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        renderFiles();
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+        setupFaviconFallback();
+        applyTranslations();
+        renderFiles();
+        openFile("README.md");
+    });
+</script>
+
+</body>
+</html>
