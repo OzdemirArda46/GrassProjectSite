@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GrassFX - File & Release Hub</title>
     <link rel="icon" type="image/png" href="./Icon.png" id="faviconLink">
-    <!-- Markdown parser and syntax highlighter -->
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
@@ -20,8 +19,6 @@
             --accent-green: #2ea043;
             --accent-green-hover: #3fb950;
             --accent-blue: #58a6ff;
-            --accent-purple: #bc8cff;
-            --accent-orange: #d29922;
             --accent-red: #f85149;
         }
 
@@ -176,8 +173,7 @@
             font-size: 0.8rem;
         }
 
-        /* Social Links Section */
-        .social-section {
+        .social-section, .install-section {
             background-color: var(--bg-card);
             border: 1px solid var(--border-color);
             border-radius: 8px;
@@ -185,7 +181,7 @@
             margin-bottom: 20px;
         }
 
-        .social-header {
+        .social-header, .install-header {
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
@@ -194,7 +190,7 @@
             gap: 8px;
         }
 
-        .social-header h2 {
+        .social-header h2, .install-header h2 {
             font-size: 1.02rem;
             font-weight: 600;
             display: flex;
@@ -202,12 +198,12 @@
             gap: 8px;
         }
 
-        .social-header span {
+        .social-header span, .install-header span {
             font-size: 0.82rem;
             color: var(--text-secondary);
         }
 
-        .social-grid {
+        .social-grid, .distro-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
             gap: 12px;
@@ -242,9 +238,6 @@
         .social-platform {
             font-weight: 600;
             font-size: 0.92rem;
-            display: flex;
-            align-items: center;
-            gap: 6px;
         }
 
         .social-handle {
@@ -260,43 +253,6 @@
             font-size: 0.85rem;
             font-weight: 600;
             flex-shrink: 0;
-        }
-
-        /* Install Commands Section */
-        .install-section {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 18px;
-            margin-bottom: 24px;
-        }
-
-        .install-header {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 14px;
-            gap: 10px;
-        }
-
-        .install-header h2 {
-            font-size: 1.05rem;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .install-header span {
-            font-size: 0.82rem;
-            color: var(--text-secondary);
-        }
-
-        .distro-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 14px;
         }
 
         .distro-card {
@@ -334,6 +290,7 @@
             white-space: pre-wrap;
             word-break: break-word;
             line-height: 1.5;
+            margin-top: 8px;
         }
 
         .distro-actions {
@@ -417,10 +374,14 @@
             overflow: hidden;
         }
 
-        .file-list-header {
+        .file-list-header, .file-row {
             display: grid;
             grid-template-columns: 2.5fr 2fr 1fr 120px;
             padding: 12px 16px;
+            align-items: center;
+        }
+
+        .file-list-header {
             background-color: #1c2128;
             border-bottom: 1px solid var(--border-color);
             font-size: 0.85rem;
@@ -429,11 +390,7 @@
         }
 
         .file-row {
-            display: grid;
-            grid-template-columns: 2.5fr 2fr 1fr 120px;
-            padding: 12px 16px;
             border-bottom: 1px solid var(--border-color);
-            align-items: center;
             transition: background-color 0.15s;
             font-size: 0.92rem;
         }
@@ -465,15 +422,13 @@
             text-decoration: underline;
         }
 
-        .file-desc {
+        .file-desc, .file-date {
             color: var(--text-secondary);
             font-size: 0.85rem;
-            padding-right: 10px;
         }
 
-        .file-date {
-            color: var(--text-secondary);
-            font-size: 0.85rem;
+        .file-desc {
+            padding-right: 10px;
         }
 
         .file-action {
@@ -486,13 +441,14 @@
             border-radius: 12px;
             font-weight: 500;
             display: inline-block;
+            cursor: pointer;
+            text-decoration: none;
         }
 
         .badge-view {
             background-color: rgba(88, 166, 255, 0.15);
             color: var(--accent-blue);
             border: 1px solid rgba(88, 166, 255, 0.3);
-            cursor: pointer;
         }
 
         .badge-view:hover {
@@ -503,15 +459,12 @@
             background-color: rgba(46, 160, 67, 0.15);
             color: var(--accent-green-hover);
             border: 1px solid rgba(46, 160, 67, 0.3);
-            text-decoration: none;
-            cursor: pointer;
         }
 
         .badge-download:hover {
             background-color: rgba(46, 160, 67, 0.25);
         }
 
-        /* Viewer Section */
         .viewer-section {
             margin-top: 28px;
             background-color: var(--bg-card);
@@ -545,9 +498,6 @@
         .viewer-title {
             font-weight: 600;
             font-size: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
         }
 
         .viewer-body {
@@ -555,7 +505,6 @@
             overflow-x: auto;
         }
 
-        /* Markdown Styles */
         .markdown-body h1, .markdown-body h2, .markdown-body h3 {
             margin-top: 20px;
             margin-bottom: 12px;
@@ -567,12 +516,11 @@
             margin-top: 0;
         }
 
-        .markdown-body p {
+        .markdown-body p, .markdown-body ul, .markdown-body ol, .markdown-body pre, .markdown-body blockquote, .markdown-body table {
             margin-bottom: 14px;
         }
 
         .markdown-body ul, .markdown-body ol {
-            margin-bottom: 14px;
             padding-left: 24px;
         }
 
@@ -590,7 +538,6 @@
             border-radius: 6px;
             border: 1px solid var(--border-color);
             overflow-x: auto;
-            margin-bottom: 16px;
         }
 
         .markdown-body pre code {
@@ -602,13 +549,11 @@
             border-left: 4px solid var(--accent-green);
             padding-left: 14px;
             color: var(--text-secondary);
-            margin-bottom: 14px;
         }
 
         .markdown-body table {
             width: 100%;
             border-collapse: collapse;
-            margin-bottom: 16px;
         }
 
         .markdown-body th, .markdown-body td {
@@ -725,7 +670,6 @@
         </div>
     </header>
 
-    <!-- Official Social & Community Channels -->
     <section class="social-section" aria-label="Official Channels">
         <div class="social-header">
             <h2 data-i18n="socialTitle">🌐 Official Social & Community Channels</h2>
@@ -758,7 +702,6 @@
         </div>
     </section>
 
-    <!-- Distribution Install Commands -->
     <section class="install-section" aria-label="Installation Commands">
         <div class="install-header">
             <h2 data-i18n="installTitle">💻 Distribution Installation Commands</h2>
@@ -766,7 +709,6 @@
         </div>
 
         <div class="distro-grid">
-            <!-- Debian / Ubuntu / Mint -->
             <div class="distro-card">
                 <div>
                     <div class="distro-top">
@@ -782,7 +724,6 @@ apt install -y ./grassfx_1.0.0_amd64.deb gcc</pre>
                 </div>
             </div>
 
-            <!-- Fedora -->
             <div class="distro-card">
                 <div>
                     <div class="distro-top">
@@ -797,7 +738,6 @@ apt install -y ./grassfx_1.0.0_amd64.deb gcc</pre>
                 </div>
             </div>
 
-            <!-- OpenSUSE Tumbleweed -->
             <div class="distro-card">
                 <div>
                     <div class="distro-top">
@@ -838,7 +778,6 @@ apt install -y ./grassfx_1.0.0_amd64.deb gcc</pre>
         <div id="fileListBody"></div>
     </div>
 
-    <!-- File Viewer Panel -->
     <div class="viewer-section" id="viewerSection">
         <div class="viewer-header">
             <div class="viewer-title" id="viewerTitle" data-i18n="viewerTitle">File Preview</div>
@@ -854,14 +793,15 @@ apt install -y ./grassfx_1.0.0_amd64.deb gcc</pre>
 <div class="toast" id="toast"></div>
 
 <script>
-    // GitHub User and Repo Settings (Used as fallback when local file is not found)
     const GITHUB_USER = "OzdemirArda46";
-    const REPO_NAME = "GrassFX";
-    const BRANCH = "main";
+    const REPO_NAME = "GrassProject";
+    let activeBranch = "main";
+    const CANDIDATE_BRANCHES = ["main", "master"];
 
-    // Default language: English ("en")
     let currentLang = "en";
     let activeViewerFile = null;
+    let currentFilter = "all";
+    let searchQuery = "";
 
     const i18n = {
         en: {
@@ -898,8 +838,8 @@ apt install -y ./grassfx_1.0.0_amd64.deb gcc</pre>
             noResults: "No matching files found for your search.",
             loadingFile: "Loading file...",
             readErrorTitle: "Could not load file:",
-            readErrorHint: "Make sure the file is in the same folder as this HTML page or publicly accessible in the GitHub repository.",
-            downloadingToast: (name) => `Downloading "${name}"...`,
+            readErrorHint: "Check that the repository is public and the branch name (main/master) matches.",
+            downloadingToast: (name) => `Opening "${name}"...`,
             copiedToast: (label) => `${label} copied to clipboard!`,
             copyFailToast: "Copy failed. You can select the command manually.",
             cmdLabels: {
@@ -942,8 +882,8 @@ apt install -y ./grassfx_1.0.0_amd64.deb gcc</pre>
             noResults: "Aramanızla eşleşen dosya bulunamadı.",
             loadingFile: "Dosya yükleniyor...",
             readErrorTitle: "Dosya okunamadı:",
-            readErrorHint: "Dosyanın bu HTML sayfasıyla aynı klasörde olduğundan veya GitHub deposunda herkese açık erişime sahip olduğundan emin olun.",
-            downloadingToast: (name) => `"${name}" indiriliyor...`,
+            readErrorHint: "Deponun herkese açık (Public) olduğunu ve dal adının (main/master) doğru olduğunu kontrol edin.",
+            downloadingToast: (name) => `"${name}" açılıyor...`,
             copiedToast: (label) => `${label} panoya kopyalandı!`,
             copyFailToast: "Kopyalama başarısız oldu, komutu manuel seçebilirsiniz.",
             cmdLabels: {
@@ -954,7 +894,6 @@ apt install -y ./grassfx_1.0.0_amd64.deb gcc</pre>
         }
     };
 
-    // Repository files list with EN and TR descriptions/dates
     const filesData = [
         { name: "README.md", desc: { en: "Change sample image format to JPG", tr: "Change sample image format to JPG" }, date: { en: "last month", tr: "geçen ay" }, type: "view", category: "doc", icon: "📘" },
         { name: "GrassFX_API_Guide_TR.md", desc: { en: "Turkish API Usage Guide", tr: "Türkçe API Kullanım Rehberi" }, date: { en: "yesterday", tr: "dün" }, type: "view", category: "doc", icon: "🇹🇷" },
@@ -980,11 +919,29 @@ apt install -y ./grassfx_1.0.0_amd64.deb gcc</pre>
         { name: "Image_Sample0.03.png", desc: { en: "Version 0.03 sample screenshot", tr: "Sürüm 0.03 örnek ekran görüntüsü" }, date: { en: "last month", tr: "geçen ay" }, type: "view", category: "image", icon: "🖼️" }
     ];
 
-    let currentFilter = "all";
-    let searchQuery = "";
-
     function t(key) {
         return i18n[currentLang][key];
+    }
+
+    function getRawUrl(fileName, branch = activeBranch) {
+        return `https://raw.githubusercontent.com/${GITHUB_USER}/${REPO_NAME}/${branch}/${encodeURIComponent(fileName)}`;
+    }
+
+    function getGithubRawUrl(fileName, branch = activeBranch) {
+        return `https://github.com/${GITHUB_USER}/${REPO_NAME}/raw/${branch}/${encodeURIComponent(fileName)}`;
+    }
+
+    async function detectBranch() {
+        for (const branch of CANDIDATE_BRANCHES) {
+            try {
+                const res = await fetch(getRawUrl("README.md", branch), { cache: "no-store" });
+                if (res.ok) {
+                    activeBranch = branch;
+                    return branch;
+                }
+            } catch (e) {}
+        }
+        return activeBranch;
     }
 
     function applyTranslations() {
@@ -1016,33 +973,25 @@ apt install -y ./grassfx_1.0.0_amd64.deb gcc</pre>
         renderFiles();
     }
 
-    // Returns local relative path first, then GitHub Raw URL fallback
-    function getRawFallbackUrl(fileName) {
-        return `https://raw.githubusercontent.com/${GITHUB_USER}/${REPO_NAME}/${BRANCH}/${encodeURIComponent(fileName)}`;
-    }
-
-    // Logo fallback: ./Logo.png -> GitHub Raw Logo.png -> "G" badge
     function handleLogoFallback(imgEl) {
         if (!imgEl.dataset.fallbackTried) {
             imgEl.dataset.fallbackTried = "1";
-            imgEl.src = getRawFallbackUrl("Logo.png");
+            imgEl.src = getRawUrl("Logo.png");
+        } else if (!imgEl.dataset.masterTried) {
+            imgEl.dataset.masterTried = "1";
+            imgEl.src = getRawUrl("Logo.png", "master");
         } else {
             imgEl.remove();
             document.getElementById("brandLogoBox").textContent = "G";
         }
     }
 
-    // Favicon fallback: ./Icon.png -> GitHub Raw Icon.png
     function setupFaviconFallback() {
         const faviconLink = document.getElementById("faviconLink");
         if (!faviconLink) return;
         const probe = new Image();
-        probe.onload = () => {
-            faviconLink.href = "./Icon.png";
-        };
-        probe.onerror = () => {
-            faviconLink.href = getRawFallbackUrl("Icon.png");
-        };
+        probe.onload = () => { faviconLink.href = "./Icon.png"; };
+        probe.onerror = () => { faviconLink.href = getRawUrl("Icon.png"); };
         probe.src = "./Icon.png";
     }
 
@@ -1050,7 +999,8 @@ apt install -y ./grassfx_1.0.0_amd64.deb gcc</pre>
         const toast = document.getElementById("toast");
         toast.textContent = message;
         toast.classList.add("show");
-        setTimeout(() => {
+        clearTimeout(window.toastTimeout);
+        window.toastTimeout = setTimeout(() => {
             toast.classList.remove("show");
         }, 3000);
     }
@@ -1104,10 +1054,7 @@ apt install -y ./grassfx_1.0.0_amd64.deb gcc</pre>
             row.className = "file-row";
 
             const isViewable = file.type === "view";
-            const actionHandler = isViewable
-                ? `openFile('${file.name}')`
-                : `downloadFile('${file.name}')`;
-
+            const actionHandler = isViewable ? `openFile('${file.name}')` : `downloadFile('${file.name}')`;
             const badgeHtml = isViewable
                 ? `<span class="badge badge-view" onclick="openFile('${file.name}')">${t("viewBadge")}</span>`
                 : `<span class="badge badge-download" onclick="downloadFile('${file.name}')">${t("downloadBadge")}</span>`;
@@ -1131,26 +1078,40 @@ apt install -y ./grassfx_1.0.0_amd64.deb gcc</pre>
     async function downloadFile(fileName) {
         showToast(i18n[currentLang].downloadingToast(fileName));
         const localUrl = `./${encodeURIComponent(fileName)}`;
-        const fallbackUrl = getRawFallbackUrl(fileName);
 
         try {
-            const check = await fetch(localUrl, { method: "HEAD" });
-            const targetUrl = check.ok ? localUrl : fallbackUrl;
+            const localRes = await fetch(localUrl, { method: "HEAD" });
+            if (localRes.ok) {
+                const a = document.createElement("a");
+                a.href = localUrl;
+                a.download = fileName;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                return;
+            }
+        } catch (e) {}
 
-            const a = document.createElement("a");
-            a.href = targetUrl;
-            a.download = fileName;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-        } catch (err) {
-            const a = document.createElement("a");
-            a.href = localUrl;
-            a.download = fileName;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
+        // GitHub üzerinden doğrudan indirme / raw akışı
+        window.open(getGithubRawUrl(fileName, activeBranch), "_blank", "noopener,noreferrer");
+    }
+
+    async function fetchTextContent(fileName) {
+        const urls = [
+            `./${encodeURIComponent(fileName)}`,
+            getRawUrl(fileName, activeBranch),
+            getRawUrl(fileName, activeBranch === "main" ? "master" : "main")
+        ];
+
+        for (const url of urls) {
+            try {
+                const res = await fetch(url, { cache: "no-store" });
+                if (res.ok) {
+                    return await res.text();
+                }
+            } catch (e) {}
         }
+        throw new Error("File not found");
     }
 
     async function openFile(fileName) {
@@ -1164,48 +1125,48 @@ apt install -y ./grassfx_1.0.0_amd64.deb gcc</pre>
         viewerTitle.innerHTML = `📄 ${fileName}`;
         viewerBody.innerHTML = `<div class="loader">${t("loadingFile")}</div>`;
         viewerDownloadBtn.onclick = () => downloadFile(fileName);
-
-        viewerSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        viewerSection.scrollIntoView({ behavior: "smooth", block: "nearest" });
 
         const ext = fileName.split(".").pop().toLowerCase();
-        const localUrl = `./${encodeURIComponent(fileName)}`;
-        const fallbackUrl = getRawFallbackUrl(fileName);
 
         if (["png", "jpg", "jpeg", "gif", "webp"].includes(ext)) {
+            const localUrl = `./${encodeURIComponent(fileName)}`;
+            const primaryRaw = getRawUrl(fileName, activeBranch);
+            const altRaw = getRawUrl(fileName, activeBranch === "main" ? "master" : "main");
             viewerBody.innerHTML = `
                 <div class="image-view">
-                    <img src="${localUrl}" alt="${fileName}" onerror="this.onerror=null; this.src='${fallbackUrl}';">
+                    <img src="${localUrl}" alt="${fileName}"
+                         data-step="0"
+                         onerror="
+                            if (this.dataset.step === '0') { this.dataset.step = '1'; this.src='${primaryRaw}'; }
+                            else if (this.dataset.step === '1') { this.dataset.step = '2'; this.src='${altRaw}'; }
+                         ">
                 </div>
             `;
             return;
         }
 
         try {
-            let response = await fetch(localUrl);
-            if (!response.ok) {
-                response = await fetch(fallbackUrl);
-            }
-            if (!response.ok) {
-                throw new Error("File not found locally or remotely.");
-            }
+            const text = await fetchTextContent(fileName);
 
-            const text = await response.text();
-
-            if (ext === "md") {
+            if (ext === "md" && typeof marked !== "undefined") {
                 marked.setOptions({
                     breaks: true,
                     gfm: true,
                     highlight: function(code, lang) {
-                        if (lang && hljs.getLanguage(lang)) {
+                        if (typeof hljs !== "undefined" && lang && hljs.getLanguage(lang)) {
                             return hljs.highlight(code, { language: lang }).value;
                         }
-                        return hljs.highlightAuto(code).value;
+                        if (typeof hljs !== "undefined") {
+                            return hljs.highlightAuto(code).value;
+                        }
+                        return code;
                     }
                 });
                 viewerBody.innerHTML = `<div class="markdown-body">${marked.parse(text)}</div>`;
-                viewerBody.querySelectorAll("pre code").forEach((block) => {
-                    hljs.highlightElement(block);
-                });
+                if (typeof hljs !== "undefined") {
+                    viewerBody.querySelectorAll("pre code").forEach((block) => hljs.highlightElement(block));
+                }
             } else {
                 const escapedText = text
                     .replace(/&/g, "&amp;")
@@ -1215,7 +1176,7 @@ apt install -y ./grassfx_1.0.0_amd64.deb gcc</pre>
             }
         } catch (error) {
             viewerBody.innerHTML = `
-                <div class="loader" style="color: #f85149;">
+                <div class="loader" style="color: var(--accent-red);">
                     <strong>${t("readErrorTitle")}</strong> ${fileName}<br>
                     <small style="color: var(--text-secondary);">${t("readErrorHint")}</small>
                 </div>
@@ -1228,9 +1189,9 @@ apt install -y ./grassfx_1.0.0_amd64.deb gcc</pre>
         document.getElementById("viewerSection").classList.remove("active");
     }
 
-    document.querySelectorAll(".tab").forEach(tab => {
+    document.querySelectorAll("#categoryTabs .tab").forEach(tab => {
         tab.addEventListener("click", () => {
-            document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+            document.querySelectorAll("#categoryTabs .tab").forEach(t => t.classList.remove("active"));
             tab.classList.add("active");
             currentFilter = tab.getAttribute("data-filter");
             renderFiles();
@@ -1242,10 +1203,11 @@ apt install -y ./grassfx_1.0.0_amd64.deb gcc</pre>
         renderFiles();
     });
 
-    window.addEventListener("DOMContentLoaded", () => {
+    window.addEventListener("DOMContentLoaded", async () => {
         setupFaviconFallback();
         applyTranslations();
         renderFiles();
+        await detectBranch();
         openFile("README.md");
     });
 </script>
